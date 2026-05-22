@@ -1,0 +1,24 @@
+name: Simple CI Pipeline
+
+# 1. WHEN to run?
+on: [push, pull_request]
+
+# 2. WHAT to do?
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest  # Give us a fresh, clean Linux machine
+
+    steps:
+    - name: Get our code
+      uses: actions/checkout@v4  # Copy your project files onto that machine
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'   # Install Python 3.10 on it
+
+    - name: Install Pytest
+      run: pip install pytest    # Install the testing tool
+
+    - name: Run the test scripts
+      run: pytest                # Execute your tests
