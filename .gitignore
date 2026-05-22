@@ -2,3 +2,5 @@
 __pycache__/
 *.csv
 data/
+# Do not ignore .dvc files, even if they are inside the data folder
+!*.dvc
